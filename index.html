@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Vasos Malditos — CASINO SHELBY</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;--panel:#0b0b0f;--ink:#e8e8e8;--muted:#a5a5ad;
+    --blood:#b4061c;--pumpkin:#f48c06;--green:#19d36b;
+  }
+  html,body{height:100%;margin:0;padding:0}
+  body{
+    color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    display:flex;align-items:center;justify-content:center;
+    background:#000;
+    background-image:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.07) 0 2px,transparent 3px),
+      radial-gradient(circle at 80% 75%,rgba(255,255,255,.06) 0 2px,transparent 3px),
+      repeating-conic-gradient(from 0deg,rgba(255,255,255,.035) 0 6deg,transparent 6deg 12deg),
+      radial-gradient(1200px 600px at 50% -200px,rgba(165,7,24,.18),transparent 60%);
+    background-size:520px 520px,520px 520px,100% 100%,100% 100%;
+  }
+  .hidden{display:none}
+  .frame{width:100%;max-width:1000px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,.65),0 0 40px rgba(255,0,0,.08) inset;
+    display:flex;flex-direction:column;justify-content:center;min-height:100vh;
+  }
+  .header{display:flex;align-items:center;justify-content:center;padding:6px 10px 10px;text-align:center}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .tag{padding:6px 10px;background:rgba(180,6,28,.18);border:1px solid rgba(180,6,28,.5);
+    border-radius:999px;font-weight:800;font-size:14px}
+  h1.title{margin:0;font-family:Creepster,Inter;letter-spacing:1px;
+    font-size:clamp(26px,5vw,46px);text-shadow:0 0 16px rgba(255,59,59,.35);text-align:center}
+  .panel{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:16px;
+    padding:18px;box-shadow:0 0 30px rgba(255,0,0,.12) inset}
+  .start{max-width:680px;margin:auto;text-align:center;padding:20px}
+  .start h2{margin:6px 0 14px;font-family:Creepster;font-size:36px;letter-spacing:.6px}
+  .input{width:min(520px,95%);padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+    background:#111218;color:#fff;outline:none;text-align:center;font-weight:700;font-size:18px}
+  .btn{margin-top:12px;appearance:none;border:none;border-radius:12px;padding:14px 22px;cursor:pointer;
+    font-weight:900;color:#fff;font-size:18px;
+    background:linear-gradient(180deg,#b4061c,#5a0710);border:1px solid #e54554;
+    box-shadow:0 12px 26px rgba(180,6,28,.35);}
+  .error{border-color:#ff6b6b !important}
+  .game{display:grid;grid-template-columns:1fr 320px;gap:16px}
+  @media (max-width:900px){
+    .game{grid-template-columns:1fr}
+    .stage{height:calc(70vh - 60px)}
+    .btn{width:100%}
+    .headline{font-size:28px}
+  }
+  .stage{height:420px;border-radius:14px;position:relative;overflow:hidden;
+    background:radial-gradient(90% 70% at 50% 100%,#12121a,#0b0b10 65%);
+    border:1px solid rgba(255,255,255,.08)}
+  .headline{font-family:Creepster;font-size:34px;text-align:center;margin:6px 0 10px;color:#ffb3b3}
+  .sub{color:var(--muted);text-align:center;margin-top:-6px;font-size:14px}
+  .area{position:absolute;inset:0}
+  .cup{width:120px;height:120px;position:absolute;bottom:70px;transform:translateX(-50%);
+    display:grid;place-items:center;cursor:not-allowed;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 18px 10px rgba(0,0,0,.5));}
+  @media (min-width:800px){.cup{width:140px;height:140px}}
+  .cup svg{width:100%;height:100%}
+  .cup.left{left:15%}.cup.middle{left:50%}.cup.right{left:85%}
+  .cup.lift{transform:translate(-50%,-60px) rotate(-1deg)}
+  .cup.spin{animation:spin 450ms ease}
+  @keyframes spin{0%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(0)}}
+  .ball{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);
+    width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff 0 10%,#ffd08a 12%,#f48c06 40%,#a44f04 75%,#5a2a02 100%);
+    box-shadow:0 0 12px rgba(244,140,6,.65),0 6px 20px rgba(0,0,0,.6);z-index:0;
+    transition:left .45s cubic-bezier(.2,.8,.2,1)}
+  .ball.hide{opacity:0}
+  .message{margin-top:10px;font-weight:900;text-align:center;font-size:18px}
+  .win{color:var(--green)}.lose{color:#ffb3b3}
+  .side h3{margin:0 0 8px;font-size:18px}
+  .info{font-size:14px;color:var(--muted);line-height:1.45}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="header">
+      <div class="brand">
+        <span class="tag">HALLOWEEN</span>
+        <h1 class="title">VASOS MALDITOS — CASINO SHELBY</h1>
+      </div>
+    </div>
+
+    <!-- INICIO -->
+    <div id="screen-start" class="panel start">
+      <h2>Ingresá tu usuario…</h2>
+      <input id="username" class="input" placeholder="usuario" />
+      <br><button id="goBtn" class="btn">Entrar al juego</button>
+      <div id="notice" style="margin-top:12px;color:#ff6b6b;font-weight:700"></div>
+    </div>
+
+    <!-- JUEGO -->
+    <div id="screen-game" class="panel hidden">
+      <div class="headline">¡Adiviná dónde está la pelota!</div>
+      <div class="sub">👤 <b id="who"></b> <small id="fecha" style="color:var(--muted);margin-left:8px"></small> • Premio si acierta: <b>$10.000</b> • Sino: <b>$1.000</b></div>
+
+      <div class="game" style="margin-top:12px">
+        <div class="stage">
+          <div class="area">
+            <div id="ball" class="ball hide"></div>
+            <div id="cup0" class="cup left"  data-index="0"></div>
+            <div id="cup1" class="cup middle" data-index="1"></div>
+            <div id="cup2" class="cup right"  data-index="2"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>Estado</h3>
+          <div id="state" class="info">Listo para iniciar…</div>
+          <div style="margin-top:10px"><button id="startBtn" class="btn">Iniciar</button></div>
+          <div id="message" class="message"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+import FingerprintJS from 'https://esm.sh/@fingerprintjs/fingerprintjs@4';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://wpoutjkljkrbliikazkh.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indwb3V0amtsamtyYmxpaWthemtoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI5ODAxMjAsImV4cCI6MjA2ODU1NjEyMH0.8aZys2dBiNbLis7ls7ZwiBt25eWbsSvSzjpO21Al2r8';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const CASINO = 'CASINO SHELBY - HALLOWEEN';
+
+const $ = s => document.querySelector(s);
+const start=$('#screen-start'),game=$('#screen-game'),userInput=$('#username');
+const notice=$('#notice'),who=$('#who'),fechaEl=$('#fecha');
+const stateEl=$('#state'),messageEl=$('#message'),startBtn=$('#startBtn');
+const ball=$('#ball'),cupEls=[$('#cup0'),$('#cup1'),$('#cup2')];
+
+cupEls.forEach(c=>{
+  c.innerHTML=`<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f2f39"/><stop offset="1" stop-color="#0f0f14"/></linearGradient></defs><rect x="36" y="30" width="184" height="140" rx="24" fill="url(#g1)" stroke="#444" stroke-width="3"/><rect x="96" y="170" width="64" height="18" rx="8" fill="#1a1a22"/><rect x="86" y="188" width="84" height="12" rx="6" fill="#282831"/><g transform="translate(0,8)"><ellipse cx="128" cy="92" rx="44" ry="38" fill="#eeeeee"/><circle cx="112" cy="92" r="10" fill="#111"/><circle cx="144" cy="92" r="10" fill="#111"/><rect x="122" y="104" width="12" height="10" rx="3" fill="#111"/></g></svg>`;
+});
+
+let order=[0,1,2],ballPos=1,playing=false;const LEFTS=["15%","50%","85%"];
+function setBallAt(i){ballPos=i;ball.style.left=LEFTS[i];}
+function placeCups(){for(let v=0;v<3;v++){const logical=order[v];cupEls[v].style.left=LEFTS[logical];}}
+function swapVisible(a,b){[order[a],order[b]]=[order[b],order[a]];cupEls[a].classList.add('spin');cupEls[b].classList.add('spin');placeCups();setTimeout(()=>{cupEls[a].classList.remove('spin');cupEls[b].classList.remove('spin');},450);}
+
+// ⚡ mezcla apenas más rápida
+function complexShuffle(){
+  playing=false;
+  stateEl.textContent='Mezclando…';
+  messageEl.textContent='';
+  ball.classList.add('hide');
+  const fake=Math.floor(Math.random()*3);
+  cupEls[fake].classList.add('lift');
+  setTimeout(()=>cupEls[fake].classList.remove('lift'),300);
+  const steps=24+Math.floor(Math.random()*11);
+  let t=0;
+  const timer=setInterval(()=>{
+    if(Math.random()<0.25){order=[order[2],order[0],order[1]];placeCups();}
+    else{let a=Math.floor(Math.random()*3);let b=(a+1+Math.floor(Math.random()*2))%3;swapVisible(a,b);}
+    if(Math.random()<0.15){const v=Math.floor(Math.random()*3);cupEls[v].classList.add('lift');setTimeout(()=>cupEls[v].classList.remove('lift'),250);}
+    t++;
+    if(t>=steps){clearInterval(timer);enablePick();}
+  },300+Math.floor(Math.random()*90)); // 🔥 antes era 380ms, ahora 300ms
+}
+
+function enablePick(){stateEl.textContent='Elegí un vaso…';playing=true;cupEls.forEach((c,i)=>{c.style.cursor='pointer';c.onclick=()=>checkChoice(i);});}
+function logicalIndex(v){return order[v];}
+
+// ✅ nueva animación: la pelota se mete en el vaso donde estaba
+function animateBallIntoCup(){
+  const cup=cupEls[ballPos];
+  ball.classList.remove('hide');
+  ball.style.transition='all 0.4s ease';
+  ball.style.transform='translateX(-50%) scale(1.2)';
+  setTimeout(()=>{
+    ball.style.bottom='90px';
+    ball.style.transform='translateX(-50%) scale(1)';
+  },200);
+  setTimeout(()=>{
+    cup.classList.add('lift');
+    setTimeout(()=>{
+      cup.classList.remove('lift');
+      ball.classList.add('hide');
+      complexShuffle(); // empieza mezcla
+    },450);
+  },800);
+}
+
+async function checkChoice(v){
+  if(!playing)return;
+  playing=false;
+  const win = (logicalIndex(v) === ballPos);
+  ball.classList.remove('hide');
+  ball.style.left = LEFTS[ballPos];
+  const cup = cupEls[v];
+  cup.classList.add('lift');
+  cupEls.forEach(c => { c.onclick = null; c.style.cursor = 'not-allowed'; });
+  messageEl.innerHTML = win 
+    ? `<span class="win">🎉 ¡GANASTE $10.000!</span>` 
+    : `<span class="lose">☠️ Perdiste… (te damos $1.000)</span>`;
+  stateEl.textContent = 'Ronda finalizada';
+
+  try {
+    const usuario = (who.textContent || '').trim().toLowerCase();
+    const fechaISO = new Date().toISOString();
+    const todayKey = fechaISO.slice(0,10);
+    const localKey = `vasos_local_${visitorId}_${todayKey}_${CASINO}`;
+
+    // 🟢 Bloqueo instantáneo
+    localStorage.setItem(localKey, '1');
+
+    // 💰 Formatea el premio solo para la nube
+    const premioFormatted = win ? '$10.000' : '$1.000';
+
+        // 🕒 Fecha y hora local (Argentina)
+    const ahora = new Date();
+    const opciones = { timeZone: 'America/Argentina/Buenos_Aires' };
+
+    // ✅ Fecha en formato ISO correcto (YYYY-MM-DD)
+    const fechaLocal = new Intl.DateTimeFormat('sv-SE', opciones).format(ahora); // → "2025-10-22"
+
+    // ✅ Hora legible para tu tabla (HH:mm:ss)
+    const horaLocal = ahora.toLocaleTimeString('es-AR', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+   // ☁️ Guarda formateado en la nube
+const horaArgentinaISO = new Date(
+  new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' })
+).toISOString();
+
+const { error } = await supabase.from('giros').insert([{
+  usuario,
+  fingerprint: visitorId,
+  premio: premioFormatted,
+  casino: CASINO,
+  fecha: fechaLocal,        // tipo DATE → 2025-10-22
+  hora: horaArgentinaISO    // tipo TIMESTAMP → 2025-10-22T20:41:36.000Z
+}]);
+
+    if (error) {
+      console.error('Supabase insert error', error);
+      messageEl.innerHTML += '<div style="margin-top:8px;color:#ffb3b3;font-weight:700">Error al registrar en la nube.</div>';
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function initGame(){
+  messageEl.textContent='';
+  stateEl.textContent='Listo para iniciar…';
+  order=[0,1,2];
+  placeCups();
+  cupEls.forEach(c=>{c.classList.remove('lift','spin');c.style.cursor='not-allowed';c.onclick=null;});
+  setBallAt(Math.floor(Math.random()*3));
+  ball.classList.remove('hide');
+  startBtn.classList.remove('hidden');
+  startBtn.disabled=false;
+  startBtn.textContent='Iniciar';
+}
+
+startBtn.addEventListener('click',()=>{
+  if(startBtn.disabled)return;
+  startBtn.disabled=true;
+  startBtn.classList.add('hidden');
+  animateBallIntoCup(); // ⚡ animación antes del shuffle
+});
+
+let visitorId=null;
+(async function boot(){
+  try{const fp=await FingerprintJS.load();const result=await fp.get();visitorId=result.visitorId;}
+  catch(e){console.error('FP error',e);visitorId='no-fp-'+Math.random().toString(36).slice(2,9);}
+  setInterval(()=>{
+    const d=new Date();
+    const fecha=d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
+    const hora=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    fechaEl.textContent=`${fecha} ${hora}`;
+  },1000);
+
+  $('#goBtn').onclick=async()=>{
+    const n=(userInput.value||'').trim().toLowerCase();
+    if(!n){userInput.classList.add('error');return;}
+    const todayKey=new Date().toISOString().slice(0,10);
+    const localKey=`vasos_local_${visitorId}_${todayKey}_${CASINO}`;
+    if(localStorage.getItem(localKey)){notice.textContent='🕯️ Ya jugaste hoy.';return;}
+    const todayStart=new Date();todayStart.setHours(0,0,0,0);
+    const isoStart=todayStart.toISOString();
+    try{
+      const {data,error}=await supabase
+  .from('giros')
+  .select('id,usuario,fecha,fingerprint,casino')
+  .eq('casino', CASINO) // 🔥 diferencia casinos
+  .or(`fingerprint.eq.${visitorId},usuario.eq.${n}`)
+  .gte('fecha',isoStart)
+  .limit(1);
+      if(error){console.error('Supabase select error',error);notice.textContent='Error al verificar.';return;}
+      if(data&&data.length>0){notice.textContent='🕯️ Ya jugaste hoy. Volvé mañana.';return;}
+      localStorage.setItem(localKey,'1');
+      who.textContent=n;
+      start.classList.add('hidden');
+      game.classList.remove('hidden');
+      initGame();
+    }catch(e){console.error(e);notice.textContent='Error al verificar, recargá.';}
+  };
+})();
+</script>
+</body>
+</html>
